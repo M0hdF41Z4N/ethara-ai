@@ -7,15 +7,16 @@ services:
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
-        value: 3.11.0
+        value: 3.12.0
       - key: DATABASE_URL
         fromDatabase:
           name: hrms-lite-db
           property: connectionString
       - key: CORS_ORIGINS
-        value: https://your-frontend.vercel.app
+        value: "*"
 
 databases:
   - name: hrms-lite-db
     databaseName: hrms_lite
     user: hrms_user
+    plan: free
